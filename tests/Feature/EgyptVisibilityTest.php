@@ -58,9 +58,10 @@ final class EgyptVisibilityTest extends TestCase
             ->assertSee('GroceryStore', false)
             ->assertSee('Egypt', false);
 
-        $this->withHeader('Accept-Language', 'ar-EG,ar;q=0.9')
+        $this->flushSession()
             ->get('/')
             ->assertOk()
+            ->assertSee('lang="ar-EG"', false)
             ->assertSee('dir="rtl"', false);
 
         $this->get(route('store.sitemap'))
