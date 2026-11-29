@@ -2,6 +2,7 @@
 
 @php
     $locale = app()->getLocale();
+    $articleHtml = $product->articleHtml($locale);
 @endphp
 
 @section('content')
@@ -63,6 +64,11 @@
                 <p class="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-300">
                     {{ $product->getTranslation('description', $locale) }}
                 </p>
+                @if ($articleHtml !== '')
+                    <div class="seo-article mt-8 max-w-3xl text-base leading-relaxed text-slate-700 dark:text-slate-300 [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-slate-900 dark:[&_h2]:text-white [&_h3]:mt-5 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-slate-900 dark:[&_h3]:text-white [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:ps-5 [&_li]:mt-1">
+                        {!! $articleHtml !!}
+                    </div>
+                @endif
 
                 <div data-product-offer>
                 <div class="aldawy-card mt-6 border-brand/20 bg-gradient-to-br from-brand/5 to-transparent p-5 dark:from-brand/10">

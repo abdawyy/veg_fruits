@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Category;
 use App\Models\Product;
 use App\Support\ProduceSeoCopy;
+use App\Support\ProductArticleSeo;
 use App\Support\ProduceStockPhoto;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
@@ -56,6 +57,10 @@ class ProduceCatalogSeeder extends Seeder
             if ($description === null) {
                 throw new RuntimeException('Missing SEO description for '.$en);
             }
+            $article = ProductArticleSeo::forSku($sku);
+            if ($article === null) {
+                throw new RuntimeException('Missing article SEO for '.$sku);
+            }
 
             Product::query()->updateOrCreate(
                 ['sku' => $sku],
@@ -64,6 +69,13 @@ class ProduceCatalogSeeder extends Seeder
                     'name' => ['en' => $en, 'ar' => $ar],
                     'slug' => ['en' => $slugBase, 'ar' => $slugBase],
                     'description' => $description,
+                    'seo_keyword' => $article['keyword'],
+                    'seo_audience' => $article['audience'],
+                    'seo_problem' => $article['problem'],
+                    'seo_solution' => $article['solution'],
+                    'seo_tone' => $article['tone'],
+                    'seo_title' => $article['title'],
+                    'seo_article' => $article['article'],
                     'image_url' => ProduceStockPhoto::urlFor($en, $sku),
                     'image_path' => null,
                     'price_per_kg' => $priceKg,

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Services\Money\DecimalMath;
+use App\Support\ProductArticleSeo;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -32,13 +33,31 @@ class Product extends Model
     ];
 
     /** @var list<string> */
-    public array $translatable = ['name', 'slug', 'description'];
+    public array $translatable = [
+        'name',
+        'slug',
+        'description',
+        'seo_keyword',
+        'seo_audience',
+        'seo_problem',
+        'seo_solution',
+        'seo_tone',
+        'seo_title',
+        'seo_article',
+    ];
 
     protected $fillable = [
         'category_id',
         'name',
         'slug',
         'description',
+        'seo_keyword',
+        'seo_audience',
+        'seo_problem',
+        'seo_solution',
+        'seo_tone',
+        'seo_title',
+        'seo_article',
         'image_url',
         'image_path',
         'sku',
@@ -243,6 +262,25 @@ class Product extends Model
         }
 
         return $quantity;
+    }
+
+    public function seoTitle(): string
+    {
+        $locale = app()->getLocale();
+        $custom = trim((string) $this->getTranslation('seo_title', $locale, false));
+
+        return $custom !== '' ? $custom : (string) $this->getTranslation('name', $locale);
+    }
+
+    public function articleHtml(?string $locale = null): string
+    {
+        $locale ??= app()->getLocale();
+        $html = trim((string) $this->getTranslation('seo_article', $locale, false));
+        if ($html === '') {
+            $html = trim((string) $this->getTranslation('seo_article', $locale === 'ar' ? 'en' : 'ar', false));
+        }
+
+        return $html === '' ? '' : ProductArticleSeo::sanitize($html);
     }
 
     protected function casts(): array

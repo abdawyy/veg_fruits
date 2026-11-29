@@ -64,6 +64,17 @@ class ProductForm
                         Textarea::make('description.en')->label(__('Description (English)'))->rows(3),
                         Textarea::make('description.ar')->label(__('Description (Arabic)'))->rows(3),
                     ]),
+                Section::make(__('SEO guide'))
+                    ->description(__('Bilingual search title and buying guide shown on the product page. The short description above stays the search snippet.'))
+                    ->columns(1)
+                    ->schema([
+                        TextInput::make('seo_keyword.en')->label(__('Keyword (English)'))->maxLength(255),
+                        TextInput::make('seo_keyword.ar')->label(__('Keyword (Arabic)'))->maxLength(255),
+                        TextInput::make('seo_title.en')->label(__('SEO title (English)'))->maxLength(255),
+                        TextInput::make('seo_title.ar')->label(__('SEO title (Arabic)'))->maxLength(255),
+                        Textarea::make('seo_article.en')->label(__('Guide (English)'))->rows(8),
+                        Textarea::make('seo_article.ar')->label(__('Guide (Arabic)'))->rows(8),
+                    ]),
                 Section::make(__('Pricing'))
                     ->description(__('A product can be local, imported, or both. Each source has its own price, and a missing price is not taken from the other source.'))
                     ->columns(2)

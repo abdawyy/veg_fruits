@@ -61,7 +61,8 @@ final class StoreSeo
         $loc = $suffix === '_ar' ? 'ar' : 'en';
         $name = $product->getTranslation('name', $loc);
         $suffixText = self::pick($seo, 'product_meta_title_suffix'.$suffix, 'AL-DAWY');
-        $title = trim($name.' — '.$suffixText);
+        $guideTitle = trim((string) $product->getTranslation('seo_title', $loc, false));
+        $title = $guideTitle !== '' ? $guideTitle : trim($name.' — '.$suffixText);
         $desc = self::metaSnippet((string) $product->getTranslation('description', $loc));
 
         return [

@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Support\ProduceBoxSeoCopy;
 use App\Support\ProduceSeoCopy;
+use App\Support\ProductArticleSeo;
 use Illuminate\Console\Command;
 
 class ApplyProductSeoDescriptionsCommand extends Command
@@ -15,8 +16,9 @@ class ApplyProductSeoDescriptionsCommand extends Command
     public function handle(): int
     {
         $products = ProduceSeoCopy::applyToCatalogProducts();
+        $articles = ProductArticleSeo::applyToCatalogProducts();
         $boxes = ProduceBoxSeoCopy::applyToCatalogBoxes();
-        $this->info("Updated {$products} product descriptions and {$boxes} produce box descriptions.");
+        $this->info("Updated {$products} product descriptions, {$articles} product guides, and {$boxes} produce box descriptions.");
 
         return self::SUCCESS;
     }
