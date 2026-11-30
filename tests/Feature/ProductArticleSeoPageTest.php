@@ -43,6 +43,12 @@ final class ProductArticleSeoPageTest extends TestCase
         $english->assertSee('<title>'.$copy['title']['en'].' — AL-DAWY</title>', false);
         $english->assertSee('Order Apple by the kilo from AL-DAWY, with delivery across Egypt.', false);
         $english->assertDontSee('<h1>'.$copy['title']['en'].'</h1>', false);
+        $html = $english->getContent();
+        $offerAt = strpos($html, 'data-product-offer');
+        $articleAt = strpos($html, 'class="seo-article');
+        $this->assertNotFalse($offerAt);
+        $this->assertNotFalse($articleAt);
+        $this->assertLessThan($articleAt, $offerAt);
 
         $plain = trim(strip_tags((string) preg_replace('/<h1\b[^>]*>.*?<\/h1>/is', '', $copy['article']['en'])));
         $snippet = mb_substr($plain, 0, 80);

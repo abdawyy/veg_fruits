@@ -17,7 +17,7 @@
             <img
                 src="{{ $product->display_image_url }}"
                 alt="{{ $product->getTranslation('name', $locale) }}"
-                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                class="h-full w-full object-contain"
                 loading="lazy"
             >
         @else

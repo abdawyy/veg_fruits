@@ -32,13 +32,17 @@
         </div>
     </div>
 
-    <div class="mx-auto max-w-6xl px-4 py-10 lg:py-14">
-        <div class="grid gap-10 lg:grid-cols-2 lg:gap-14">
-            <div class="aldawy-card overflow-hidden !p-0">
+    <div class="mx-auto max-w-6xl px-4 py-10 min-[1920px]:max-w-7xl min-[2560px]:max-w-[90rem] lg:py-14">
+        <div class="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+            <div class="aldawy-card flex items-center justify-center overflow-hidden bg-surface !p-3 sm:!p-6 dark:bg-slate-900">
                 @if ($product->display_image_url)
-                    <img src="{{ $product->display_image_url }}" alt="{{ $product->getTranslation('name', $locale) }}" class="aspect-square w-full object-cover">
+                    <img
+                        src="{{ $product->display_image_url }}"
+                        alt="{{ $product->getTranslation('name', $locale) }}"
+                        class="h-auto max-h-[min(68vh,32rem)] w-full object-contain min-[1920px]:max-h-[min(62vh,40rem)] min-[2560px]:max-h-[min(56vh,48rem)]"
+                    >
                 @else
-                    <div class="flex aspect-square items-center justify-center bg-surface text-7xl dark:bg-slate-800">
+                    <div class="flex aspect-square w-full items-center justify-center text-7xl">
                         {{ ($product->category?->getTranslation('slug', 'en')) === 'fruits' ? '🍎' : '🥬' }}
                     </div>
                 @endif
@@ -64,11 +68,6 @@
                 <p class="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-300">
                     {{ $product->getTranslation('description', $locale) }}
                 </p>
-                @if ($articleHtml !== '')
-                    <div class="seo-article mt-8 max-w-3xl text-base leading-relaxed text-slate-700 dark:text-slate-300 [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-slate-900 dark:[&_h2]:text-white [&_h3]:mt-5 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-slate-900 dark:[&_h3]:text-white [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:ps-5 [&_li]:mt-1">
-                        {!! $articleHtml !!}
-                    </div>
-                @endif
 
                 <div data-product-offer>
                 <div class="aldawy-card mt-6 border-brand/20 bg-gradient-to-br from-brand/5 to-transparent p-5 dark:from-brand/10">
@@ -147,6 +146,12 @@
                 </a>
             </div>
         </div>
+
+        @if ($articleHtml !== '')
+            <article class="seo-article mx-auto mt-16 max-w-3xl border-t border-slate-200 pt-12 text-base leading-relaxed text-slate-700 dark:border-slate-800 dark:text-slate-300 [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-slate-900 dark:[&_h2]:text-white [&_h3]:mt-5 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-slate-900 dark:[&_h3]:text-white [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:ps-5 [&_li]:mt-1">
+                {!! $articleHtml !!}
+            </article>
+        @endif
 
         @if ($previousProduct || $nextProduct)
             <nav class="mt-14 flex flex-col gap-3 border-t border-slate-200 pt-10 sm:flex-row sm:items-stretch sm:justify-between dark:border-slate-800" aria-label="{{ __('aldawy.nav_browse') }}">
