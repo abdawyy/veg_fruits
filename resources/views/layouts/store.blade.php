@@ -58,7 +58,7 @@
 
     @include('store.partials.navbar')
 
-    <main class="flex-1">
+    <main class="min-w-0 w-full flex-1">
         <div id="aldawy-toast-root" class="aldawy-toast-root" aria-live="polite" aria-atomic="true"></div>
 
         @include('store.partials.flash-status')

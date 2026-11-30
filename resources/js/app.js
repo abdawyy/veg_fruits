@@ -14,7 +14,9 @@ Alpine.data('homeBannerCarousel', (total) => ({
     interval: 6800,
     timer: null,
     dragging: false,
+    axis: null,
     startX: 0,
+    startY: 0,
     init() {
         this.start();
     },
@@ -51,25 +53,68 @@ Alpine.data('homeBannerCarousel', (total) => ({
     trackStyle() {
         return `transform: translate3d(${this.active * -100}%, 0, 0)`;
     },
+    resume() {
+        if (this.timer || this.total < 2) {
+            return;
+        }
+        this.start();
+    },
     pointerDown(event) {
+        if (typeof event.button === 'number' && event.button !== 0) {
+            return;
+        }
+        if (event.target?.closest?.('a, button, input, textarea, select, label')) {
+            return;
+        }
         this.dragging = true;
-        this.startX = event.clientX ?? event.touches?.[0]?.clientX ?? 0;
+        this.axis = null;
+        this.startX = event.clientX;
+        this.startY = event.clientY;
+    },
+    pointerMove(event) {
+        if (! this.dragging || this.axis) {
+            return;
+        }
+        const dx = event.clientX - this.startX;
+        const dy = event.clientY - this.startY;
+        if ((dx * dx) + (dy * dy) < 100) {
+            return;
+        }
+        this.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        if (this.axis === 'y') {
+            this.dragging = false;
+            this.axis = null;
+
+            return;
+        }
         this.stop();
     },
     pointerUp(event) {
         if (! this.dragging) {
             return;
         }
-        const x = event.clientX ?? event.changedTouches?.[0]?.clientX ?? this.startX;
-        const delta = x - this.startX;
+        const dx = event.clientX - this.startX;
+        const dy = event.clientY - this.startY;
+        const horizontal = this.axis === 'x' || (this.axis !== 'y' && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy));
         this.dragging = false;
-        if (delta > 56) {
+        this.axis = null;
+        if (! horizontal) {
+            this.resume();
+
+            return;
+        }
+        if (dx > 48) {
             this.prev();
-        } else if (delta < -56) {
+        } else if (dx < -48) {
             this.next();
         } else {
-            this.start();
+            this.resume();
         }
+    },
+    pointerCancel() {
+        this.dragging = false;
+        this.axis = null;
+        this.resume();
     },
 }));
 
