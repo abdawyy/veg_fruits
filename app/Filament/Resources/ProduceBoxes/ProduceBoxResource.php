@@ -52,6 +52,7 @@ class ProduceBoxResource extends Resource
         }
 
         return $query
+            ->select('produce_boxes.*')
             ->selectSub(
                 ProduceBoxView::query()
                     ->selectRaw('count(distinct session_id)')
