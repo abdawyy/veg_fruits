@@ -16,6 +16,8 @@ class HomeBanner extends Model
         'ends_at',
         'title',
         'subtitle',
+        'meta_title',
+        'meta_description',
         'badge_text',
         'cta_label',
         'cta_url',
@@ -36,6 +38,8 @@ class HomeBanner extends Model
             'ends_at' => 'datetime',
             'title' => 'array',
             'subtitle' => 'array',
+            'meta_title' => 'array',
+            'meta_description' => 'array',
             'badge_text' => 'array',
             'cta_label' => 'array',
             'cta_buttons' => 'array',
@@ -119,6 +123,25 @@ class HomeBanner extends Model
     public function scopeOrdered(Builder $query): Builder
     {
         return $query->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function seoTitle(?string $locale = null): string
+    {
+        $locale ??= app()->getLocale();
+        $custom = trim((string) data_get($this->meta_title, $locale, ''));
+
+        return $custom !== '' ? $custom : trim((string) data_get($this->title, $locale, ''));
+    }
+
+    public function seoDescription(?string $locale = null): string
+    {
+        $locale ??= app()->getLocale();
+        $custom = trim((string) data_get($this->meta_description, $locale, ''));
+        if ($custom !== '') {
+            return $custom;
+        }
+
+        return trim((string) data_get($this->subtitle, $locale, ''));
     }
 
     public function gradientCss(): string

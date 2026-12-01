@@ -9,6 +9,7 @@ use Filament\Forms\Components\Component;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
@@ -32,6 +33,9 @@ class HomeBannerForm
                 Section::make(__('Arabic / English copy'))
                     ->columns(2)
                     ->schema(self::copySchema()),
+                Section::make(__('SEO'))
+                    ->columns(1)
+                    ->schema(self::seoSchema()),
                 Section::make(__('Links & media'))
                     ->columns(1)
                     ->schema(self::mediaSchema()),
@@ -51,6 +55,7 @@ class HomeBannerForm
         return [
             ...self::visibilitySchema(includeSortOrder: false),
             ...self::copySchema(),
+            ...self::seoSchema(),
             ...self::mediaSchema(),
             ...self::gradientSchema(),
         ];
@@ -88,6 +93,19 @@ class HomeBannerForm
             TextInput::make('badge_text.ar')->label(__('Badge (Arabic)'))->maxLength(120),
             TextInput::make('cta_label.en')->label(__('Button (English)'))->maxLength(120),
             TextInput::make('cta_label.ar')->label(__('Button (Arabic)'))->maxLength(120),
+        ];
+    }
+
+    /**
+     * @return list<Component>
+     */
+    private static function seoSchema(): array
+    {
+        return [
+            TextInput::make('meta_title.en')->label(__('SEO title (English)'))->maxLength(255),
+            TextInput::make('meta_title.ar')->label(__('SEO title (Arabic)'))->maxLength(255),
+            Textarea::make('meta_description.en')->label(__('SEO description (English)'))->rows(3),
+            Textarea::make('meta_description.ar')->label(__('SEO description (Arabic)'))->rows(3),
         ];
     }
 

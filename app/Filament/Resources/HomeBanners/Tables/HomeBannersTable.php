@@ -22,6 +22,8 @@ class HomeBannersTable
             ->searchUsing(fn (Builder $query, string $search): Builder => TableSearch::apply($query, $search, [
                 'title',
                 'subtitle',
+                'meta_title',
+                'meta_description',
                 'badge_text',
                 'cta_label',
                 'cta_url',

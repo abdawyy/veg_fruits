@@ -3,12 +3,20 @@
 namespace Database\Seeders;
 
 use App\Models\HomeBanner;
+use App\Support\HomeBannerSeoCopy;
 use Illuminate\Database\Seeder;
+use RuntimeException;
 
 class HomeBannerSeeder extends Seeder
 {
     public function run(): void
     {
+        $mango = HomeBannerSeoCopy::forTitle('This season: Egyptian mango');
+        $vegetables = HomeBannerSeoCopy::forTitle('Farm-fresh vegetables');
+        if ($mango === null || $vegetables === null) {
+            throw new RuntimeException('Missing SEO copy for a home banner.');
+        }
+
         HomeBanner::query()->updateOrCreate(
             ['sort_order' => 0],
             [
@@ -23,6 +31,8 @@ class HomeBannerSeeder extends Seeder
                     'en' => 'Sweet, sun-ripened & perfect for Ramadan tables — pair with dates & fresh juice oranges.',
                     'ar' => 'حلوة وناضجة في الشمس — مثالية لسفرة رمضان مع التمر والبرتقال الطازج.',
                 ],
+                'meta_title' => $mango['meta_title'],
+                'meta_description' => $mango['meta_description'],
                 'badge_text' => [
                     'en' => 'Hot now',
                     'ar' => 'الأكثر طلباً',
@@ -54,6 +64,8 @@ class HomeBannerSeeder extends Seeder
                     'en' => 'Daily greens, tomatoes, and seasonal picks — washed and ready for your kitchen.',
                     'ar' => 'خضروات يومية وطماطم وموسمية — مغسولة وجاهزة لمطبخك.',
                 ],
+                'meta_title' => $vegetables['meta_title'],
+                'meta_description' => $vegetables['meta_description'],
                 'badge_text' => [
                     'en' => 'New week',
                     'ar' => 'أسبوع جديد',

@@ -178,7 +178,7 @@
                                 @if ($banner->displayImageUrl())
                                     <img
                                         src="{{ $banner->displayImageUrl() }}"
-                                        alt="{{ $title }}"
+                                        alt="{{ $banner->seoTitle($loc) !== '' ? $banner->seoTitle($loc) : $title }}"
                                         loading="{{ $loop->first ? 'eager' : 'lazy' }}"
                                     >
                                 @else

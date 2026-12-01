@@ -30,6 +30,14 @@ final class HomeBannerAttributes
                 'en' => (string) data_get($row, 'subtitle.en', ''),
                 'ar' => (string) data_get($row, 'subtitle.ar', ''),
             ],
+            'meta_title' => [
+                'en' => (string) data_get($row, 'meta_title.en', ''),
+                'ar' => (string) data_get($row, 'meta_title.ar', ''),
+            ],
+            'meta_description' => [
+                'en' => (string) data_get($row, 'meta_description.en', ''),
+                'ar' => (string) data_get($row, 'meta_description.ar', ''),
+            ],
             'badge_text' => [
                 'en' => (string) data_get($row, 'badge_text.en', ''),
                 'ar' => (string) data_get($row, 'badge_text.ar', ''),
@@ -58,7 +66,7 @@ final class HomeBannerAttributes
         $titleEn = trim((string) ($row['title_en'] ?? ''));
         $titleAr = trim((string) ($row['title_ar'] ?? ''));
 
-        return [
+        $attributes = [
             'sort_order' => isset($row['sort_order']) && $row['sort_order'] !== ''
                 ? (int) $row['sort_order']
                 : $defaultSortOrder,
@@ -88,6 +96,22 @@ final class HomeBannerAttributes
             'gradient_mid' => filled($row['gradient_mid'] ?? null) ? (string) $row['gradient_mid'] : '#eab308',
             'gradient_to' => filled($row['gradient_to'] ?? null) ? (string) $row['gradient_to'] : '#22c55e',
         ];
+
+        if (array_key_exists('meta_title_en', $row) || array_key_exists('meta_title_ar', $row)) {
+            $attributes['meta_title'] = [
+                'en' => trim((string) ($row['meta_title_en'] ?? '')),
+                'ar' => trim((string) ($row['meta_title_ar'] ?? '')),
+            ];
+        }
+
+        if (array_key_exists('meta_description_en', $row) || array_key_exists('meta_description_ar', $row)) {
+            $attributes['meta_description'] = [
+                'en' => trim((string) ($row['meta_description_en'] ?? '')),
+                'ar' => trim((string) ($row['meta_description_ar'] ?? '')),
+            ];
+        }
+
+        return $attributes;
     }
 
     private static function normalizeUploadedPath(mixed $path): ?string
