@@ -45,7 +45,7 @@ return [
     'search_no_results' => 'No products match “:q”. Try another word in English or Arabic.',
     'search_clear' => 'Clear search & show full catalog',
     'promo_banners' => 'Seasonal offers',
-    'banner_outer_boxes' => 'Produce boxes',
+    'banner_outer_boxes' => 'Produced vegetables & fruits',
     'banner_outer_boxes_sub' => 'One box, with the fruit and vegetables already chosen.',
     'banner_outer_boxes_link' => 'All boxes',
     'banner_boxes_qty' => 'Quantity',
@@ -185,9 +185,9 @@ return [
     'account_tile_profile_desc' => 'Name, email, password',
 
     'nav_services' => 'Services',
-    'nav_boxes' => 'Produce boxes',
+    'nav_boxes' => 'Produced vegetables & fruits',
 
-    'boxes_title' => 'Produce boxes',
+    'boxes_title' => 'Produced vegetables & fruits',
     'boxes_sub' => 'Curated bundles — order once or subscribe for recurring delivery.',
     'boxes_empty' => 'No boxes are available right now. Check back soon.',
     'box_view' => 'View box',

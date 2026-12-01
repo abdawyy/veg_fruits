@@ -46,7 +46,7 @@ return [
     'search_no_results' => 'لا توجد نتائج لـ «:q». جرّب كلمة أخرى بالعربي أو الإنجليزي.',
     'search_clear' => 'مسح البحث وعرض الكتالوج كاملاً',
     'promo_banners' => 'عروض الموسم',
-    'banner_outer_boxes' => 'صناديق الخضار',
+    'banner_outer_boxes' => 'خضار و فاكهه',
     'banner_outer_boxes_sub' => 'صندوق واحد، والفاكهة والخضار متختارين.',
     'banner_outer_boxes_link' => 'كل الصناديق',
     'banner_boxes_qty' => 'الكمية',
@@ -188,9 +188,9 @@ return [
     'account_tile_profile_desc' => 'الاسم، البريد وكلمة المرور',
 
     'nav_services' => 'الخدمات',
-    'nav_boxes' => 'صناديق الخضار',
+    'nav_boxes' => 'خضار و فاكهه',
 
-    'boxes_title' => 'صناديق الخضار والفاكهة',
+    'boxes_title' => 'خضار و فاكهه',
     'boxes_sub' => 'باقات جاهزة — اطلب مرة واحدة أو اشترك للتسليم الدوري.',
     'boxes_empty' => 'لا توجد صناديق متاحة حالياً. عُد لاحقاً.',
     'box_view' => 'عرض الصندوق',
