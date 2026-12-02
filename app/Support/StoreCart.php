@@ -7,6 +7,7 @@ use App\Models\ProduceBox;
 use App\Models\Product;
 use App\Services\Money\DecimalMath;
 use App\Services\Pricing\SurchargeOnBase;
+use App\Support\Analytics\CartActivity;
 use Illuminate\Support\Collection;
 
 final class StoreCart
@@ -226,14 +227,14 @@ final class StoreCart
                 if (($lines[$i]['unit_price_snapshot'] ?? null) === null && $newLine['unit_price_snapshot'] !== null) {
                     $lines[$i]['unit_price_snapshot'] = $newLine['unit_price_snapshot'];
                 }
-                session([self::SESSION_KEY => $lines]);
+                self::persistLines($lines);
 
                 return;
             }
         }
 
         $lines[] = $newLine;
-        session([self::SESSION_KEY => $lines]);
+        self::persistLines($lines);
     }
 
     public static function addBox(int $produceBoxId, ?string $unitPriceSnapshot = null, string $quantity = '1'): void
@@ -256,14 +257,14 @@ final class StoreCart
                 if (($lines[$i]['unit_price_snapshot'] ?? null) === null && $newLine['unit_price_snapshot'] !== null) {
                     $lines[$i]['unit_price_snapshot'] = $newLine['unit_price_snapshot'];
                 }
-                session([self::SESSION_KEY => $lines]);
+                self::persistLines($lines);
 
                 return;
             }
         }
 
         $lines[] = $newLine;
-        session([self::SESSION_KEY => $lines]);
+        self::persistLines($lines);
     }
 
     public static function update(int $index, string $unit, string $quantity, ?string $origin = null): void
@@ -340,19 +341,29 @@ final class StoreCart
             unset($lines[$otherIndex]);
         }
 
-        session([self::SESSION_KEY => array_values($lines)]);
+        self::persistLines(array_values($lines));
     }
 
     public static function remove(int $index): void
     {
         $lines = self::lines();
         unset($lines[$index]);
-        session([self::SESSION_KEY => array_values($lines)]);
+        self::persistLines(array_values($lines));
     }
 
     public static function clear(): void
     {
         session()->forget([self::SESSION_KEY, self::COUPON_SESSION_KEY]);
+        CartActivity::sync();
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $lines
+     */
+    private static function persistLines(array $lines): void
+    {
+        session([self::SESSION_KEY => array_values($lines)]);
+        CartActivity::sync();
     }
 
     public static function couponCode(): ?string

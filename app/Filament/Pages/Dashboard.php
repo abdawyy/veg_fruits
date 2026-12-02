@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Widgets\AbandonedCartStats;
 use App\Filament\Widgets\LatestOrdersTable;
 use App\Filament\Widgets\OrdersByCityChart;
 use App\Filament\Widgets\OrderStatusChart;
@@ -67,6 +68,7 @@ class Dashboard extends BaseDashboard
     {
         return [
             SalesKpiStats::class,
+            AbandonedCartStats::class,
             SalesTrendChart::class,
             OrderStatusChart::class,
             OrdersByCityChart::class,

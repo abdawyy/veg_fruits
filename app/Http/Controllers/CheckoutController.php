@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Payments\PaymentGatewayResolver;
 use App\Services\Coupons\ApplyCouponService;
 use App\Services\Money\DecimalMath;
+use App\Support\Analytics\CartActivity;
 use App\Support\MinimumOrder;
 use App\Support\StoreCart;
 use Illuminate\Contracts\View\View;
@@ -181,6 +182,7 @@ final class CheckoutController extends Controller
             $request->session()->forget('checkout_in_flight');
         }
 
+        CartActivity::converted($order->id);
         StoreCart::clear();
 
         $request->session()->put('checkout_order_id', $order->id);

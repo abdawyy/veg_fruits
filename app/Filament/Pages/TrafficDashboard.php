@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Widgets\AbandonedCartStats;
 use App\Filament\Widgets\ActivityByHourChart;
 use App\Filament\Widgets\ActivityByWeekdayChart;
 use App\Filament\Widgets\TopStorePathsChart;
@@ -54,6 +55,7 @@ class TrafficDashboard extends BaseDashboard
     {
         return [
             TrafficKpiStats::class,
+            AbandonedCartStats::class,
             ActivityByHourChart::class,
             ActivityByWeekdayChart::class,
             VisitorLocationsChart::class,

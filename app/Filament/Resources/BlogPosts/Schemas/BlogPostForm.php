@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\BlogPosts\Schemas;
 
+use App\Filament\Forms\SeoAudit;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
@@ -21,10 +22,10 @@ class BlogPostForm
                 Section::make(__('Article'))
                     ->columns(2)
                     ->schema([
-                        TextInput::make('title.en')->label(__('Title (English)'))->required()->maxLength(255),
-                        TextInput::make('title.ar')->label(__('Title (Arabic)'))->required()->maxLength(255),
-                        TextInput::make('slug.en')->label(__('Slug (English)'))->maxLength(255),
-                        TextInput::make('slug.ar')->label(__('Slug (Arabic)'))->maxLength(255),
+                        TextInput::make('title.en')->label(__('Title (English)'))->required()->maxLength(255)->live(debounce: 500),
+                        TextInput::make('title.ar')->label(__('Title (Arabic)'))->required()->maxLength(255)->live(debounce: 500),
+                        TextInput::make('slug.en')->label(__('Slug (English)'))->maxLength(255)->live(debounce: 500),
+                        TextInput::make('slug.ar')->label(__('Slug (Arabic)'))->maxLength(255)->live(debounce: 500),
                         TextInput::make('author_name')->label(__('Author'))->maxLength(120),
                         Toggle::make('show_author')->label(__('Show author'))->default(true),
                         Toggle::make('show_date')->label(__('Show date'))->default(true),
@@ -44,39 +45,62 @@ class BlogPostForm
                 Section::make(__('Excerpt'))
                     ->columns(1)
                     ->schema([
-                        Textarea::make('excerpt.en')->label(__('Excerpt (English)'))->rows(3),
-                        Textarea::make('excerpt.ar')->label(__('Excerpt (Arabic)'))->rows(3),
+                        Textarea::make('excerpt.en')->label(__('Excerpt (English)'))->rows(3)->live(debounce: 500),
+                        Textarea::make('excerpt.ar')->label(__('Excerpt (Arabic)'))->rows(3)->live(debounce: 500),
                     ]),
                 Section::make(__('Article body'))
-                    ->description(__('Write the article, add links in the text, and insert images from the toolbar.'))
+                    ->description(__('Use the link button for a link and the image button to upload a picture into the article. The cover image above is separate.'))
                     ->columns(1)
                     ->schema([
-                        RichEditor::make('body.en')
-                            ->label(__('Body (English)'))
-                            ->fileAttachmentsDisk('public')
-                            ->fileAttachmentsDirectory('blog/content')
-                            ->fileAttachmentsVisibility('public')
-                            ->columnSpanFull(),
-                        RichEditor::make('body.ar')
-                            ->label(__('Body (Arabic)'))
-                            ->fileAttachmentsDisk('public')
-                            ->fileAttachmentsDirectory('blog/content')
-                            ->fileAttachmentsVisibility('public')
-                            ->columnSpanFull(),
+                        self::articleBody('body.en', __('Body (English)')),
+                        self::articleBody('body.ar', __('Body (Arabic)')),
                     ]),
                 Section::make(__('SEO'))
-                    ->description(__('Arabic and English search title and description. The SEO tools below add the Google preview, score, social cards, and schema.'))
+                    ->description(__('Search title and description for Arabic and English. The check below updates as you type. Empty SEO fields fall back to the article title and excerpt. Meta settings under this section store the canonical URL, robots, social cards, and schema.'))
                     ->columns(2)
                     ->schema([
-                        TextInput::make('meta_title.en')->label(__('SEO title (English)'))->maxLength(255),
-                        TextInput::make('meta_title.ar')->label(__('SEO title (Arabic)'))->maxLength(255),
-                        Textarea::make('meta_description.en')->label(__('SEO description (English)'))->rows(3)->columnSpanFull(),
-                        Textarea::make('meta_description.ar')->label(__('SEO description (Arabic)'))->rows(3)->columnSpanFull(),
+                        TextInput::make('meta_title.en')->label(__('SEO title (English)'))->maxLength(255)->live(debounce: 500),
+                        TextInput::make('meta_title.ar')->label(__('SEO title (Arabic)'))->maxLength(255)->live(debounce: 500),
+                        Textarea::make('meta_description.en')->label(__('SEO description (English)'))->rows(3)->columnSpanFull()->live(debounce: 500),
+                        Textarea::make('meta_description.ar')->label(__('SEO description (Arabic)'))->rows(3)->columnSpanFull()->live(debounce: 500),
+                        self::audit('blog_seo_en', __('English SEO check'), 'en'),
+                        self::audit('blog_seo_ar', __('Arabic SEO check'), 'ar'),
                     ]),
                 SeoSection::make()
+                    ->collapsed(false)
                     ->titleField('title.en')
                     ->slugField('slug.en')
                     ->contentField('body.en'),
             ]);
+    }
+
+    private static function articleBody(string $name, string $label): RichEditor
+    {
+        return RichEditor::make($name)
+            ->label($label)
+            ->toolbarButtons([
+                ['bold', 'italic', 'underline', 'strike', 'link'],
+                ['h2', 'h3'],
+                ['blockquote', 'bulletList', 'orderedList'],
+                ['attachFiles', 'undo', 'redo'],
+            ])
+            ->fileAttachmentsDisk('public')
+            ->fileAttachmentsDirectory('blog/content')
+            ->fileAttachmentsVisibility('public')
+            ->live(onBlur: true)
+            ->columnSpanFull();
+    }
+
+    private static function audit(string $name, string $label, string $locale): SeoAudit
+    {
+        return SeoAudit::make($name)
+            ->auditLabel($label)
+            ->titleField('meta_title.'.$locale)
+            ->fallbackTitleField('title.'.$locale)
+            ->descriptionField('meta_description.'.$locale)
+            ->fallbackDescriptionField('excerpt.'.$locale)
+            ->contentField('body.'.$locale)
+            ->slugField('slug.'.$locale)
+            ->keywordField('seo.focus_keyword');
     }
 }

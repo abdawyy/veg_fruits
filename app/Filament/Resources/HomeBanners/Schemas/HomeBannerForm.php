@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\HomeBanners\Schemas;
 
+use App\Filament\Forms\SeoAudit;
 use App\Models\HomeBanner;
 use App\Models\Product;
 use Filament\Forms\Components\ColorPicker;
@@ -38,6 +39,7 @@ class HomeBannerForm
                     ->columns(1)
                     ->schema(self::seoSchema()),
                 SeoSection::make()
+                    ->collapsed(false)
                     ->titleField('title.en')
                     ->contentField('subtitle.en'),
                 Section::make(__('Links & media'))
@@ -89,10 +91,10 @@ class HomeBannerForm
     private static function copySchema(): array
     {
         return [
-            TextInput::make('title.en')->label(__('Title (English)'))->required()->maxLength(255),
-            TextInput::make('title.ar')->label(__('Title (Arabic)'))->required()->maxLength(255),
-            TextInput::make('subtitle.en')->label(__('Subtitle (English)'))->maxLength(500),
-            TextInput::make('subtitle.ar')->label(__('Subtitle (Arabic)'))->maxLength(500),
+            TextInput::make('title.en')->label(__('Title (English)'))->required()->maxLength(255)->live(debounce: 500),
+            TextInput::make('title.ar')->label(__('Title (Arabic)'))->required()->maxLength(255)->live(debounce: 500),
+            TextInput::make('subtitle.en')->label(__('Subtitle (English)'))->maxLength(500)->live(debounce: 500),
+            TextInput::make('subtitle.ar')->label(__('Subtitle (Arabic)'))->maxLength(500)->live(debounce: 500),
             TextInput::make('badge_text.en')->label(__('Badge (English)'))->maxLength(120),
             TextInput::make('badge_text.ar')->label(__('Badge (Arabic)'))->maxLength(120),
             TextInput::make('cta_label.en')->label(__('Button (English)'))->maxLength(120),
@@ -106,10 +108,22 @@ class HomeBannerForm
     private static function seoSchema(): array
     {
         return [
-            TextInput::make('meta_title.en')->label(__('SEO title (English)'))->maxLength(255),
-            TextInput::make('meta_title.ar')->label(__('SEO title (Arabic)'))->maxLength(255),
-            Textarea::make('meta_description.en')->label(__('SEO description (English)'))->rows(3),
-            Textarea::make('meta_description.ar')->label(__('SEO description (Arabic)'))->rows(3),
+            TextInput::make('meta_title.en')->label(__('SEO title (English)'))->maxLength(255)->live(debounce: 500),
+            TextInput::make('meta_title.ar')->label(__('SEO title (Arabic)'))->maxLength(255)->live(debounce: 500),
+            Textarea::make('meta_description.en')->label(__('SEO description (English)'))->rows(3)->live(debounce: 500),
+            Textarea::make('meta_description.ar')->label(__('SEO description (Arabic)'))->rows(3)->live(debounce: 500),
+            SeoAudit::make('banner_seo_en')
+                ->auditLabel(__('English SEO check'))
+                ->titleField('meta_title.en')
+                ->fallbackTitleField('title.en')
+                ->descriptionField('meta_description.en')
+                ->fallbackDescriptionField('subtitle.en'),
+            SeoAudit::make('banner_seo_ar')
+                ->auditLabel(__('Arabic SEO check'))
+                ->titleField('meta_title.ar')
+                ->fallbackTitleField('title.ar')
+                ->descriptionField('meta_description.ar')
+                ->fallbackDescriptionField('subtitle.ar'),
         ];
     }
 

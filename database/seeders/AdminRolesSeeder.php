@@ -16,6 +16,7 @@ class AdminRolesSeeder extends Seeder
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
         $guard = 'web';
+        Permission::findOrCreate('View:AbandonedCartStats', $guard);
 
         $superAdmin = Role::firstOrCreate([
             'name' => config('filament-shield.super_admin.name', 'super_admin'),
@@ -35,6 +36,7 @@ class AdminRolesSeeder extends Seeder
                 'View:OrdersByCityChart',
                 'View:TopSellingProductsChart',
                 'View:LatestOrdersTable',
+                'View:AbandonedCartStats',
             ]),
         ));
 

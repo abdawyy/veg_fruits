@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Products\Schemas;
 
+use App\Filament\Forms\SeoAudit;
 use App\Models\Category;
 use App\Models\PackagingType;
 use App\Models\PreparationService;
@@ -54,27 +55,43 @@ class ProductForm
                 Section::make(__('Names & slugs'))
                     ->columns(2)
                     ->schema([
-                        TextInput::make('name.en')->label(__('Name (English)'))->required()->maxLength(255),
-                        TextInput::make('name.ar')->label(__('Name (Arabic)'))->required()->maxLength(255),
-                        TextInput::make('slug.en')->label(__('Slug (English)'))->maxLength(255),
-                        TextInput::make('slug.ar')->label(__('Slug (Arabic)'))->maxLength(255),
+                        TextInput::make('name.en')->label(__('Name (English)'))->required()->maxLength(255)->live(debounce: 500),
+                        TextInput::make('name.ar')->label(__('Name (Arabic)'))->required()->maxLength(255)->live(debounce: 500),
+                        TextInput::make('slug.en')->label(__('Slug (English)'))->maxLength(255)->live(debounce: 500),
+                        TextInput::make('slug.ar')->label(__('Slug (Arabic)'))->maxLength(255)->live(debounce: 500),
                     ]),
                 Section::make(__('Descriptions'))
                     ->columns(1)
                     ->schema([
-                        Textarea::make('description.en')->label(__('Description (English)'))->rows(3),
-                        Textarea::make('description.ar')->label(__('Description (Arabic)'))->rows(3),
+                        Textarea::make('description.en')->label(__('Description (English)'))->rows(3)->live(debounce: 500),
+                        Textarea::make('description.ar')->label(__('Description (Arabic)'))->rows(3)->live(debounce: 500),
                     ]),
                 Section::make(__('SEO guide'))
-                    ->description(__('Bilingual search title and buying guide shown on the product page. The short description above stays the search snippet.'))
+                    ->description(__('Bilingual search title and buying guide shown on the product page. The short description above stays the search snippet. The check scores the title, description, and guide.'))
                     ->columns(1)
                     ->schema([
-                        TextInput::make('seo_keyword.en')->label(__('Keyword (English)'))->maxLength(255),
-                        TextInput::make('seo_keyword.ar')->label(__('Keyword (Arabic)'))->maxLength(255),
-                        TextInput::make('seo_title.en')->label(__('SEO title (English)'))->maxLength(255),
-                        TextInput::make('seo_title.ar')->label(__('SEO title (Arabic)'))->maxLength(255),
-                        Textarea::make('seo_article.en')->label(__('Guide (English)'))->rows(8),
-                        Textarea::make('seo_article.ar')->label(__('Guide (Arabic)'))->rows(8),
+                        TextInput::make('seo_keyword.en')->label(__('Keyword (English)'))->maxLength(255)->live(debounce: 500),
+                        TextInput::make('seo_keyword.ar')->label(__('Keyword (Arabic)'))->maxLength(255)->live(debounce: 500),
+                        TextInput::make('seo_title.en')->label(__('SEO title (English)'))->maxLength(255)->live(debounce: 500),
+                        TextInput::make('seo_title.ar')->label(__('SEO title (Arabic)'))->maxLength(255)->live(debounce: 500),
+                        Textarea::make('seo_article.en')->label(__('Guide (English)'))->rows(8)->live(debounce: 500),
+                        Textarea::make('seo_article.ar')->label(__('Guide (Arabic)'))->rows(8)->live(debounce: 500),
+                        SeoAudit::make('product_seo_en')
+                            ->auditLabel(__('English SEO check'))
+                            ->titleField('seo_title.en')
+                            ->fallbackTitleField('name.en')
+                            ->descriptionField('description.en')
+                            ->contentField('seo_article.en')
+                            ->slugField('slug.en')
+                            ->keywordField('seo_keyword.en'),
+                        SeoAudit::make('product_seo_ar')
+                            ->auditLabel(__('Arabic SEO check'))
+                            ->titleField('seo_title.ar')
+                            ->fallbackTitleField('name.ar')
+                            ->descriptionField('description.ar')
+                            ->contentField('seo_article.ar')
+                            ->slugField('slug.ar')
+                            ->keywordField('seo_keyword.ar'),
                     ]),
                 SeoSection::make()
                     ->titleField('name.en')

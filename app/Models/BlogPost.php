@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Filament\Forms\Components\RichEditor\RichContentRenderer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -162,7 +163,18 @@ class BlogPost extends Model
             $html = trim((string) $this->getTranslation('body', $locale === 'ar' ? 'en' : 'ar', false));
         }
 
-        return $html === '' ? '' : Str::sanitizeHtml($html);
+        if ($html === '') {
+            return '';
+        }
+
+        try {
+            return RichContentRenderer::make($html)
+                ->fileAttachmentsDisk('public')
+                ->fileAttachmentsVisibility('public')
+                ->toHtml();
+        } catch (\Throwable) {
+            return Str::sanitizeHtml($html);
+        }
     }
 
     public function getCoverImageUrlAttribute(): ?string

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ProduceBoxes\Schemas;
 
+use App\Filament\Forms\SeoAudit;
 use App\Models\ProduceBox;
 use App\Models\Product;
 use Filament\Forms\Components\FileUpload;
@@ -24,10 +25,10 @@ class ProduceBoxForm
                 Section::make(__('Box'))
                     ->columns(2)
                     ->schema([
-                        TextInput::make('name.en')->label(__('Name (English)'))->required()->maxLength(255),
-                        TextInput::make('name.ar')->label(__('Name (Arabic)'))->required()->maxLength(255),
-                        TextInput::make('slug.en')->label(__('Slug (English)'))->maxLength(255),
-                        TextInput::make('slug.ar')->label(__('Slug (Arabic)'))->maxLength(255),
+                        TextInput::make('name.en')->label(__('Name (English)'))->required()->maxLength(255)->live(debounce: 500),
+                        TextInput::make('name.ar')->label(__('Name (Arabic)'))->required()->maxLength(255)->live(debounce: 500),
+                        TextInput::make('slug.en')->label(__('Slug (English)'))->maxLength(255)->live(debounce: 500),
+                        TextInput::make('slug.ar')->label(__('Slug (Arabic)'))->maxLength(255)->live(debounce: 500),
                         Toggle::make('is_active')->default(true),
                         Toggle::make('show_card_input')
                             ->label(__('Quantity input on the home card'))
@@ -65,18 +66,36 @@ class ProduceBoxForm
                 Section::make(__('Description'))
                     ->columns(1)
                     ->schema([
-                        Textarea::make('description.en')->label(__('Description (English)'))->rows(4),
-                        Textarea::make('description.ar')->label(__('Description (Arabic)'))->rows(4),
+                        Textarea::make('description.en')->label(__('Description (English)'))->rows(4)->live(debounce: 500),
+                        Textarea::make('description.ar')->label(__('Description (Arabic)'))->rows(4)->live(debounce: 500),
                     ]),
                 Section::make(__('SEO'))
+                    ->description(__('The check scores the search title and description. Empty SEO fields fall back to the box name and description.'))
                     ->columns(2)
                     ->schema([
-                        TextInput::make('meta_title.en')->label(__('SEO title (English)'))->maxLength(255),
-                        TextInput::make('meta_title.ar')->label(__('SEO title (Arabic)'))->maxLength(255),
-                        Textarea::make('meta_description.en')->label(__('SEO description (English)'))->rows(3)->columnSpanFull(),
-                        Textarea::make('meta_description.ar')->label(__('SEO description (Arabic)'))->rows(3)->columnSpanFull(),
+                        TextInput::make('meta_title.en')->label(__('SEO title (English)'))->maxLength(255)->live(debounce: 500),
+                        TextInput::make('meta_title.ar')->label(__('SEO title (Arabic)'))->maxLength(255)->live(debounce: 500),
+                        Textarea::make('meta_description.en')->label(__('SEO description (English)'))->rows(3)->columnSpanFull()->live(debounce: 500),
+                        Textarea::make('meta_description.ar')->label(__('SEO description (Arabic)'))->rows(3)->columnSpanFull()->live(debounce: 500),
+                        SeoAudit::make('box_seo_en')
+                            ->auditLabel(__('English SEO check'))
+                            ->titleField('meta_title.en')
+                            ->fallbackTitleField('name.en')
+                            ->descriptionField('meta_description.en')
+                            ->fallbackDescriptionField('description.en')
+                            ->contentField('description.en')
+                            ->slugField('slug.en'),
+                        SeoAudit::make('box_seo_ar')
+                            ->auditLabel(__('Arabic SEO check'))
+                            ->titleField('meta_title.ar')
+                            ->fallbackTitleField('name.ar')
+                            ->descriptionField('meta_description.ar')
+                            ->fallbackDescriptionField('description.ar')
+                            ->contentField('description.ar')
+                            ->slugField('slug.ar'),
                     ]),
                 SeoSection::make()
+                    ->collapsed(false)
                     ->titleField('name.en')
                     ->slugField('slug.en')
                     ->contentField('description.en'),
