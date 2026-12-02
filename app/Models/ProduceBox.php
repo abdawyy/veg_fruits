@@ -8,10 +8,12 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
+use Nomanur\FilamentSeoPro\Traits\HasSeo;
 use Spatie\Translatable\HasTranslations;
 
 class ProduceBox extends Model
 {
+    use HasSeo;
     use HasTranslations;
 
     /** @var list<string> */

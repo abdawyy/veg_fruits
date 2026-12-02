@@ -52,6 +52,7 @@ class AdminRolesSeeder extends Seeder
             'HomeBanner',
             'ContentString',
             'SeoSetting',
+            'BlogPost',
         ));
 
         $this->seedRole('analytics_viewer', AdminRolePermissions::analyticsViews());

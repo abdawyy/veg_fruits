@@ -4,6 +4,11 @@ namespace App\Providers\Filament;
 
 use App\Filament\Pages\AdminGuide;
 use App\Http\Middleware\FilamentAuthenticate;
+use App\Models\BlogPost;
+use App\Models\Category;
+use App\Models\HomeBanner;
+use App\Models\ProduceBox;
+use App\Models\Product;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -17,6 +22,7 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Nomanur\FilamentSeoPro\SeoPlugin;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -54,6 +60,18 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->plugins([
                 FilamentShieldPlugin::make(),
+                SeoPlugin::make()
+                    ->translatable()
+                    ->defaultTitleField('name')
+                    ->defaultContentField('description')
+                    ->defaultSlugField('slug')
+                    ->models([
+                        Product::class,
+                        ProduceBox::class,
+                        Category::class,
+                        HomeBanner::class,
+                        BlogPost::class,
+                    ]),
             ]);
     }
 }

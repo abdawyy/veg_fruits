@@ -54,6 +54,7 @@
                     <h3 class="aldawy-footer-heading">{{ __('aldawy.footer_support_heading') }}</h3>
                     <ul class="mt-4 space-y-2.5 text-sm">
                         <li><a href="{{ route('store.services') }}" class="aldawy-footer-link">{{ __('aldawy.nav_services') }}</a></li>
+                        <li><a href="{{ route('store.blog') }}" class="aldawy-footer-link">{{ __('aldawy.nav_blog') }}</a></li>
                         <li><a href="{{ route('store.cart') }}" class="aldawy-footer-link">{{ __('aldawy.nav_cart') }}</a></li>
                     </ul>
                     <p class="mt-4 text-xs leading-relaxed text-slate-500">{{ __('aldawy.footer_cod_note') }}</p>

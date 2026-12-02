@@ -6,6 +6,7 @@ use App\Contracts\Sms\SmsSenderInterface;
 use App\Events\OrderCreated;
 use App\Http\Controllers\LivewireUploadController;
 use App\Listeners\OnOrderCreatedGenerateInvoiceAndNotify;
+use App\Models\BlogPost;
 use App\Models\Order;
 use App\Models\ProduceBox;
 use App\Models\Product;
@@ -55,6 +56,7 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(OrderCreated::class, OnOrderCreatedGenerateInvoiceAndNotify::class);
 
         RateLimiter::for('cart', fn (Request $request) => Limit::perMinute(40)->by($request->ip()));
+        RateLimiter::for('blog-comments', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
         RateLimiter::for('checkout', fn (Request $request) => Limit::perMinute(8)->by(
             $request->ip().'|'.($request->hasSession() ? ($request->session()->getId() ?: 'guest') : 'api')
         ));
@@ -73,6 +75,10 @@ class AppServiceProvider extends ServiceProvider
                     'store.fruits' => __('aldawy.fruits_title'),
                     'store.vegetables' => __('aldawy.vegetables_title'),
                     'store.services' => __('aldawy.services_title'),
+                    'store.blog' => __('aldawy.blog_title'),
+                    'store.blog.show' => ($post = request()->route('blogPost')) instanceof BlogPost
+                        ? $post->seoTitle()
+                        : __('aldawy.blog_title'),
                     'store.boxes' => __('aldawy.boxes_title'),
                     'store.boxes.show' => ($box = request()->route('produceBox')) instanceof ProduceBox
                         ? $box->seoTitle()
@@ -90,6 +96,10 @@ class AppServiceProvider extends ServiceProvider
                     'store.fruits' => __('aldawy.fruits_subtitle'),
                     'store.vegetables' => __('aldawy.vegetables_subtitle'),
                     'store.services' => __('aldawy.services_intro'),
+                    'store.blog' => __('aldawy.blog_sub'),
+                    'store.blog.show' => ($post = request()->route('blogPost')) instanceof BlogPost
+                        ? $post->seoDescription()
+                        : __('aldawy.blog_sub'),
                     'store.boxes' => __('aldawy.boxes_sub'),
                     'store.boxes.show' => ($box = request()->route('produceBox')) instanceof ProduceBox
                         ? $box->seoDescription()
@@ -104,6 +114,15 @@ class AppServiceProvider extends ServiceProvider
             }
             if ($route === 'store.product' && ($product = request()->route('product')) instanceof Product && $product->display_image_url) {
                 $og = $product->display_image_url;
+            }
+            if ($route === 'store.blog.show' && ($post = request()->route('blogPost')) instanceof BlogPost) {
+                $og = $post->openGraphImageUrl() ?: $og;
+                if (filled($post->seo?->canonical_url)) {
+                    $view->with('pageCanonical', $post->seo->canonical_url);
+                }
+                if (filled($post->seo?->robots)) {
+                    $view->with('pageRobots', $post->seo->robots);
+                }
             }
 
             $pageTitle = trim((string) $pageTitle);
@@ -125,6 +144,8 @@ class AppServiceProvider extends ServiceProvider
             'store.services',
             'store.boxes.index',
             'store.boxes.show',
+            'store.blog.index',
+            'store.blog.show',
         ], $storefrontComposer);
     }
 

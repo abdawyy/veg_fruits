@@ -16,6 +16,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Support\HtmlString;
+use Nomanur\FilamentSeoPro\Forms\SeoSection;
 
 class ProductForm
 {
@@ -75,6 +76,10 @@ class ProductForm
                         Textarea::make('seo_article.en')->label(__('Guide (English)'))->rows(8),
                         Textarea::make('seo_article.ar')->label(__('Guide (Arabic)'))->rows(8),
                     ]),
+                SeoSection::make()
+                    ->titleField('name.en')
+                    ->slugField('slug.en')
+                    ->contentField('seo_article.en'),
                 Section::make(__('Pricing'))
                     ->description(__('A product can be local, imported, or both. Each source has its own price, and a missing price is not taken from the other source.'))
                     ->columns(2)

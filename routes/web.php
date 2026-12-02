@@ -2,19 +2,20 @@
 
 use App\Http\Controllers\AccountInvoiceDownloadController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
-use App\Http\Controllers\Auth\PhoneAuthController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PhoneAuthController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\VerifyEmailController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CheckoutInvoiceDownloadController;
 use App\Http\Controllers\InvoiceDownloadController;
 use App\Http\Controllers\ProduceBoxController;
 use App\Http\Controllers\ProductEstimateController;
-use App\Http\Controllers\StorefrontController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\StorefrontController;
 use App\Http\Controllers\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,6 +29,11 @@ Route::post('/products/{product}/estimate', ProductEstimateController::class)
     ->middleware('throttle:cart')
     ->name('store.product.estimate');
 Route::get('/special-services', [StorefrontController::class, 'services'])->name('store.services');
+Route::get('/blog', [BlogController::class, 'index'])->name('store.blog');
+Route::get('/blog/{blogPost}', [BlogController::class, 'show'])->name('store.blog.show');
+Route::post('/blog/{blogPost}/comments', [BlogController::class, 'storeComment'])
+    ->middleware('throttle:blog-comments')
+    ->name('store.blog.comments.store');
 Route::get('/boxes', [ProduceBoxController::class, 'index'])->name('store.boxes');
 Route::get('/boxes/{produceBox}', [ProduceBoxController::class, 'show'])->name('store.boxes.show');
 Route::post('/boxes/{produceBox}/cart', [ProduceBoxController::class, 'addToCart'])

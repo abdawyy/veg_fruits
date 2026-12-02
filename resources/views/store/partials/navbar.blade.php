@@ -8,6 +8,7 @@
         ['route' => 'store.vegetables', 'label' => __('aldawy.nav_vegetables'), 'icon' => '🥬'],
         ['route' => 'store.boxes', 'label' => __('aldawy.nav_boxes'), 'icon' => '📦'],
         ['route' => 'store.services', 'label' => __('aldawy.nav_services'), 'icon' => '✨'],
+        ['route' => 'store.blog', 'label' => __('aldawy.nav_blog'), 'icon' => '📝', 'also' => ['store.blog.show']],
     ];
     $isActive = fn (string $name, array $also = []) => request()->routeIs($name, ...$also) ? 'is-active' : '';
 @endphp
@@ -78,7 +79,7 @@
                     @foreach ($navItems as $item)
                         <a
                             href="{{ route($item['route']) }}"
-                            @class(['aldawy-nav-link hidden xl:inline-flex', $isActive($item['route'])])
+                            @class(['aldawy-nav-link hidden xl:inline-flex', $isActive($item['route'], $item['also'] ?? [])])
                         >
                             {{ $item['label'] }}
                         </a>
@@ -87,7 +88,7 @@
                     <div class="relative xl:hidden" x-data="{ browseOpen: false }" @click.outside="browseOpen = false">
                         <button
                             type="button"
-                            @class(['aldawy-nav-link inline-flex', request()->routeIs('store.shop', 'store.fruits', 'store.vegetables', 'store.boxes', 'store.services') ? 'is-active' : ''])
+                            @class(['aldawy-nav-link inline-flex', request()->routeIs('store.shop', 'store.fruits', 'store.vegetables', 'store.boxes', 'store.services', 'store.blog', 'store.blog.show') ? 'is-active' : ''])
                             @click="browseOpen = !browseOpen"
                             :aria-expanded="browseOpen.toString()"
                             aria-haspopup="menu"
@@ -185,7 +186,7 @@
             @foreach ($navItems as $item)
                 <a
                     href="{{ route($item['route']) }}"
-                    @class(['aldawy-nav-drawer-tile', $isActive($item['route'])])
+                    @class(['aldawy-nav-drawer-tile', $isActive($item['route'], $item['also'] ?? [])])
                     @click="navOpen = false"
                 >
                     <span class="text-xl" aria-hidden="true">{{ $item['icon'] }}</span>

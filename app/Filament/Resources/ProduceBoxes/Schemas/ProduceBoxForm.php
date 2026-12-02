@@ -13,6 +13,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Nomanur\FilamentSeoPro\Forms\SeoSection;
 
 class ProduceBoxForm
 {
@@ -75,6 +76,10 @@ class ProduceBoxForm
                         Textarea::make('meta_description.en')->label(__('SEO description (English)'))->rows(3)->columnSpanFull(),
                         Textarea::make('meta_description.ar')->label(__('SEO description (Arabic)'))->rows(3)->columnSpanFull(),
                     ]),
+                SeoSection::make()
+                    ->titleField('name.en')
+                    ->slugField('slug.en')
+                    ->contentField('description.en'),
                 Section::make(__('Contents'))
                     ->description(__('Pick products you already added. Example: Tomato, 5 kg and Cucumber, 3 kg. The shop builds that line from these rows.'))
                     ->schema([

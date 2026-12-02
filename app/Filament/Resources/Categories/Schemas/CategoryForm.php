@@ -6,6 +6,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Nomanur\FilamentSeoPro\Forms\SeoSection;
 
 class CategoryForm
 {
@@ -22,6 +23,9 @@ class CategoryForm
                         TextInput::make('slug.ar')->label(__('Slug (Arabic)'))->maxLength(255),
                         Toggle::make('is_active')->default(true),
                     ]),
+                SeoSection::make()
+                    ->titleField('name.en')
+                    ->slugField('slug.en'),
             ]);
     }
 }

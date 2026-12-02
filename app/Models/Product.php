@@ -10,10 +10,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
+use Nomanur\FilamentSeoPro\Traits\HasSeo;
 use Spatie\Translatable\HasTranslations;
 
 class Product extends Model
 {
+    use HasSeo;
     use HasTranslations;
 
     public const UNIT_KG = 'kg';

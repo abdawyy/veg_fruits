@@ -19,6 +19,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Nomanur\FilamentSeoPro\Forms\SeoSection;
 use Throwable;
 
 class HomeBannerForm
@@ -36,6 +37,9 @@ class HomeBannerForm
                 Section::make(__('SEO'))
                     ->columns(1)
                     ->schema(self::seoSchema()),
+                SeoSection::make()
+                    ->titleField('title.en')
+                    ->contentField('subtitle.en'),
                 Section::make(__('Links & media'))
                     ->columns(1)
                     ->schema(self::mediaSchema()),

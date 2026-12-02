@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BlogPost;
 use App\Models\Category;
 use App\Models\ProduceBox;
 use App\Models\Product;
@@ -18,6 +19,7 @@ final class SitemapController extends Controller
             route('store.vegetables'),
             route('store.boxes'),
             route('store.services'),
+            route('store.blog'),
         ];
 
         Category::query()->where('is_active', true)->orderBy('id')->each(function (Category $category) use (&$urls): void {
@@ -35,6 +37,10 @@ final class SitemapController extends Controller
 
         ProduceBox::query()->where('is_active', true)->orderBy('id')->each(function (ProduceBox $box) use (&$urls): void {
             $urls[] = route('store.boxes.show', $box);
+        });
+
+        BlogPost::query()->published()->orderBy('id')->each(function (BlogPost $post) use (&$urls): void {
+            $urls[] = route('store.blog.show', $post);
         });
 
         $body = '<?xml version="1.0" encoding="UTF-8"?>'

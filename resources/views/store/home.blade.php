@@ -98,5 +98,7 @@
         </div>
     </section>
 
+    @include('store.partials.home-blog')
+
     @include('store.partials.home-marketing')
 @endsection

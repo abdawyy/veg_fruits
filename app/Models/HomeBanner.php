@@ -6,9 +6,12 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
+use Nomanur\FilamentSeoPro\Traits\HasSeo;
 
 class HomeBanner extends Model
 {
+    use HasSeo;
+
     protected $fillable = [
         'sort_order',
         'is_active',

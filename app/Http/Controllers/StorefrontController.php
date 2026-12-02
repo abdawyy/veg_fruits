@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Products\RecordProductViewAction;
+use App\Models\BlogPost;
 use App\Models\Category;
 use App\Models\HomeBanner;
 use App\Models\PackagingType;
@@ -27,8 +28,14 @@ final class StorefrontController extends Controller
             ->get();
 
         $featuredCount = Product::query()->active()->count();
+        $blogPosts = BlogPost::query()
+            ->published()
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->limit(3)
+            ->get();
 
-        return view('store.home', compact('categories', 'featuredCount', 'banners', 'boxes'));
+        return view('store.home', compact('categories', 'featuredCount', 'banners', 'boxes', 'blogPosts'));
     }
 
     public function shop(Request $request): View

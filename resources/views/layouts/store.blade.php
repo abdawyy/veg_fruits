@@ -14,7 +14,10 @@
     <meta name="geo.placename" content="Egypt">
     <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_EG' : 'en_EG' }}">
     <meta property="og:locale:alternate" content="{{ app()->getLocale() === 'ar' ? 'en_EG' : 'ar_EG' }}">
-    <link rel="canonical" href="{{ request()->fullUrlWithQuery(['locale' => app()->getLocale()]) }}">
+    @if (! empty($pageRobots))
+        <meta name="robots" content="{{ $pageRobots }}">
+    @endif
+    <link rel="canonical" href="{{ $pageCanonical ?? request()->fullUrlWithQuery(['locale' => app()->getLocale()]) }}">
     <link rel="alternate" hreflang="ar-EG" href="{{ request()->fullUrlWithQuery(['locale' => 'ar']) }}">
     <link rel="alternate" hreflang="en-EG" href="{{ request()->fullUrlWithQuery(['locale' => 'en']) }}">
     <link rel="alternate" hreflang="x-default" href="{{ request()->fullUrlWithQuery(['locale' => 'ar']) }}">
